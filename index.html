@@ -1,7 +1,36 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c3a"><title>ارسال فایل | کافی‌نت پارس پردازش پویا</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
-<body><header class="topbar"><a class="brand" href="#"><span class="brand-mark">پ</span><span><b>پارس پردازش پویا</b><small>خدمات اینترنتی و کافی‌نت</small></span></a><a class="admin-link" href="admin/">پنل مدیریت ↗</a></header>
-<main><section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> سامانه هوشمند دریافت فایل</span><h1>فایل‌هات رو<br><em>سریع و آسون</em> ارسال کن</h1><p>فایل‌های موردنظرت رو انتخاب کن و با خیال راحت برای ما بفرست. باقی کارها با ماست.</p><div class="trust-row"><span>✓ ارسال چند فایل هم‌زمان</span><span>✓ ارتباط امن</span></div></div><div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="file-card"><div class="file-icon">↥</div><b>ارسال فایل</b><span>آسان، سریع، مطمئن</span><div class="fake-progress"><i></i></div></div><div class="float-chip chip-a">✦ امن و مطمئن</div><div class="float-chip chip-b">↑ آپلود آسان</div></div></section>
-<section class="upload-section"><div class="section-heading"><div><span class="eyebrow">شروع ارسال</span><h2>فایل‌ها رو اینجا بارگذاری کن</h2></div><span class="step-tag">مرحله ۱ از ۱</span></div><div class="dropzone" id="dropzone"><input id="fileInput" type="file" multiple hidden><div class="upload-symbol">↑</div><h3>فایل‌هات رو بکش و اینجا رها کن</h3><p>یا برای انتخاب فایل از دستگاهت کلیک کن</p><button class="primary-btn" id="chooseBtn" type="button">انتخاب فایل‌ها</button><small>امکان انتخاب چند فایل به‌صورت هم‌زمان</small></div><div class="queue" id="queue" hidden><div class="queue-head"><b>فایل‌های انتخاب‌شده</b><button id="clearBtn" class="text-btn" type="button">پاک کردن فهرست</button></div><div id="fileList"></div><button class="send-btn" id="uploadBtn" type="button">شروع بارگذاری ←</button></div><p class="notice" id="notice" role="status">پس از انتخاب فایل‌ها، دکمه شروع بارگذاری را بزن.</p></section>
-<section class="info-grid"><article><span class="info-icon">⌁</span><b>ارسال ساده</b><p>بدون مراحل پیچیده، فایل‌هات رو انتخاب و ارسال کن.</p></article><article><span class="info-icon">◈</span><b>چند فایل با هم</b><p>چند فایل رو در یک نوبت برای ما بفرست.</p></article><article><span class="info-icon">✓</span><b>پشتیبانی حضوری</b><p>در صورت نیاز، همکاران ما راهنماییت می‌کنن.</p></article></section></main>
-<footer><b>کافی‌نت پارس پردازش پویا</b><span>کوی امیرالمؤمنین · روبه‌روی ثانع ۱۴</span><a href="tel:09303352270">۰۹۳۰۳۳۵۲۲۷۰</a><small>© تمامی حقوق محفوظ است.</small></footer><script src="config.js"></script><script src="app.js"></script></body></html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c3a">
+<title>ارسال فایل | کافی‌نت پارس پردازش پویا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.customer-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 20px;text-align:right}
+.customer-fields label{display:block;color:#34415d;font-size:13px;font-weight:700}
+.customer-fields input{width:100%;margin-top:8px;padding:13px 14px;border:1px solid #dce4f1;border-radius:12px;background:#fff;font:inherit;outline:none}
+.customer-fields input:focus{border-color:#3986f5;box-shadow:0 0 0 3px #3986f51c}
+@media(max-width:600px){.customer-fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">پ</span><span><b>پارس پردازش پویا</b><small>خدمات اینترنتی و کافی‌نت</small></span></a><a class="admin-link" href="admin/">پنل مدیریت ↗</a></header>
+<main>
+<section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> سامانه هوشمند دریافت فایل</span><h1>فایل‌هات رو<br><em>سریع و آسون</em> ارسال کن</h1><p>اطلاعاتت رو وارد کن، فایل‌های موردنظرت رو انتخاب کن و برای ما بفرست. باقی کارها با ماست.</p><div class="trust-row"><span>✓ ارسال چند فایل هم‌زمان</span><span>✓ ارتباط امن</span></div></div><div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="file-card"><div class="file-icon">↥</div><b>ارسال فایل</b><span>آسان، سریع، مطمئن</span><div class="fake-progress"><i></i></div></div><div class="float-chip chip-a">✦ امن و مطمئن</div><div class="float-chip chip-b">↑ آپلود آسان</div></div></section>
+<section class="upload-section">
+<div class="section-heading"><div><span class="eyebrow">شروع ارسال</span><h2>فایل‌ها رو اینجا بارگذاری کن</h2></div><span class="step-tag">مرحله ۱ از ۱</span></div>
+<div class="customer-fields">
+<label>نام و نام خانوادگی<input id="customerName" type="text" maxlength="100" autocomplete="name" placeholder="نام کامل شما" required></label>
+<label>شماره تماس<input id="customerPhone" type="tel" maxlength="20" autocomplete="tel" placeholder="مثلاً ۰۹۱۲۱۲۳۴۵۶۷" required></label>
+</div>
+<div class="dropzone" id="dropzone"><input id="fileInput" type="file" multiple hidden><div class="upload-symbol">↑</div><h3>فایل‌هات رو بکش و اینجا رها کن</h3><p>یا برای انتخاب فایل از دستگاهت کلیک کن</p><button class="primary-btn" id="chooseBtn" type="button">انتخاب فایل‌ها</button><small>امکان انتخاب چند فایل به‌صورت هم‌زمان · حداکثر ۵۰ مگابایت برای هر فایل</small></div>
+<div class="queue" id="queue" hidden><div class="queue-head"><b>فایل‌های انتخاب‌شده</b><button id="clearBtn" class="text-btn" type="button">پاک کردن فهرست</button></div><div id="fileList"></div><button class="send-btn" id="uploadBtn" type="button">شروع بارگذاری ←</button></div>
+<p class="notice" id="notice" role="status">ابتدا نام و شماره تماس را وارد کن، سپس فایل‌ها را انتخاب کن.</p>
+</section>
+<section class="info-grid"><article><span class="info-icon">⌁</span><b>ارسال ساده</b><p>بدون مراحل پیچیده، فایل‌هات رو انتخاب و ارسال کن.</p></article><article><span class="info-icon">◈</span><b>چند فایل با هم</b><p>چند فایل رو در یک نوبت برای ما بفرست.</p></article><article><span class="info-icon">✓</span><b>پشتیبانی حضوری</b><p>در صورت نیاز، همکاران ما راهنماییت می‌کنن.</p></article></section>
+</main>
+<footer><b>کافی‌نت پارس پردازش پویا</b><span>کوی امیرالمؤمنین · روبه‌روی ثانع ۱۴</span><a href="tel:09303352270">۰۹۳۰۳۳۵۲۲۷۰</a><small>© تمامی حقوق محفوظ است.</small></footer>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
