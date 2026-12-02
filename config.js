@@ -1,0 +1,2 @@
+// فقط کلید عمومی anon/publishable را اینجا قرار بده؛ هرگز service_role را منتشر نکن.
+window.APP_CONFIG={SUPABASE_URL:"https://rhbbozmxfcvmhzimmtzf.supabase.co",SUPABASE_ANON_KEY:"PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY_HERE",STORAGE_BUCKET:"kafinet"};
