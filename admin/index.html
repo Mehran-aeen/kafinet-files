@@ -7,8 +7,14 @@
 <div id="loginPanel" class="login-form"><h1>ورود مدیر</h1><p>برای مشاهده فایل‌های دریافتی، با حساب مدیر سامانه وارد شو.</p><form id="loginForm"><label class="field">ایمیل مدیر<input id="email" type="email" autocomplete="username" required></label><label class="field">رمز عبور<input id="password" type="password" autocomplete="current-password" required></label><button class="primary" id="loginBtn" type="submit">ورود به پنل</button></form><div class="notice" id="loginNotice" role="status"></div></div>
 <div id="dashboard" hidden><div class="toolbar"><div><h1>فایل‌های دریافتی</h1><p class="muted">فقط حساب مدیر مجاز به مشاهده این فهرست است.</p></div><div><button class="primary" id="refreshBtn" type="button">بروزرسانی</button> <button class="primary" id="logoutBtn" type="button">خروج</button></div></div><div class="notice" id="dashNotice" role="status"></div><div class="table-wrap"><table><thead><tr><th>نام فرستنده</th><th>شماره تماس</th><th>نام فایل</th><th>حجم</th><th>تاریخ</th><th>دریافت</th></tr></thead><tbody id="uploadsBody"></tbody></table></div></div>
 <a class="back" href="../">← بازگشت به صفحه اصلی</a></section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script><script src="../config.js"></script><script>
-(()=>{const $=id=>document.getElementById(id),c=window.APP_CONFIG||{},ADMIN_ID="f1864eaf-4f97-4f28-881f-f5fe810bf9af";if(!window.supabase||!c.SUPABASE_ANON_KEY){$("loginNotice").textContent="اتصال سامانه آماده نیست.";return}
+<!-- نسخه پشتیبان CDN برای زمانی که jsDelivr در دسترس نباشد -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+<script src="https://unpkg.com/@supabase/supabase-js@2.57.0"></script>
+<script src="../config.js"></script><script>
+(()=>{
+const $=id=>document.getElementById(id),c=window.APP_CONFIG||{},ADMIN_ID="f1864eaf-4f97-4f28-881f-f5fe810bf9af";
+if(!c.SUPABASE_URL||!c.SUPABASE_ANON_KEY){$("loginNotice").textContent="فایل تنظیمات اتصال بارگذاری نشده است. صفحه را دوباره بارگذاری کن.";return}
+if(!window.supabase){$("loginNotice").textContent="کتابخانه اتصال بارگذاری نشد. اینترنت یا دسترسی به CDN را بررسی کن و صفحه را دوباره بارگذاری کن.";return}
 const client=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);
 const showLogin=()=>{$("loginPanel").hidden=false;$("dashboard").hidden=true};
 async function loadFiles(){const note=$("dashNotice"),body=$("uploadsBody");note.textContent="در حال دریافت فهرست...";body.replaceChildren();const {data,error}=await client.from("upload").select("id,created_at,full_name,phone,file_name,file_path,file_size").order("created_at",{ascending:false}).limit(200);if(error){note.textContent="خطا در دریافت اطلاعات: "+error.message;return}
